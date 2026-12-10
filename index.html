@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كبابجي الأهرام | Kababgy Al Ahram - أفخم مشويات في الهرم</title>
+<meta name="description" content="كبابجي الأهرام - مشويات فاخرة على الفحم في شارع أبو الهول. كباب، كفتة، ريش ضاني، طرب، شيش طاووق. مفتوح 24 ساعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{
+  gold:{300:'#E8C86A',400:'#D4AF37',500:'#C5A028',600:'#A88A1F'},
+  dark:{900:'#0A0A0A',800:'#141414',700:'#1E1E1E',600:'#2A2A2A'},
+  ember:{500:'#C84B2A',400:'#E8653F'}
+},fontFamily:{cairo:['Cairo','sans-serif'],playfair:['Playfair Display','serif']}}}}
+</script>
+<style>
+  *{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:#0A0A0A;color:#F5F5F5;overflow-x:hidden}
+  .font-playfair{font-family:'Playfair Display',serif}
+  .gold-text{color:#D4AF37;background:linear-gradient(to right,#D4AF37,#F2D06B,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .hero-bg{background-image:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url('https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/2efa7d05f-7ead-4a42-a2fd-c1cb0888841f4434.png');background-size:cover;background-position:center}
+  .fade-in{opacity:0;transform:translateY(30px);transition:all .8s ease-out}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  .divider-orn{display:flex;align-items:center;justify-content:center;gap:16px}
+  .divider-orn::before,.divider-orn::after{content:'';height:1px;width:80px;background:linear-gradient(to left,transparent,#D4AF37)}
+  .divider-orn::after{background:linear-gradient(to right,transparent,#D4AF37)}
+  .dish-card{background:linear-gradient(145deg,#141414,#1E1E1E);border:1px solid rgba(212,175,55,.15);border-radius:20px;overflow:hidden;transition:all .4s;display:flex;flex-direction:column}
+  .dish-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.5);box-shadow:0 20px 40px rgba(212,175,55,.15)}
+  .dish-img-wrap{position:relative;height:200px;overflow:hidden}
+  .dish-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .dish-card:hover .dish-img-wrap img{transform:scale(1.1)}
+  .dish-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85),transparent 55%)}
+  .price-tag{background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;padding:6px 16px;border-radius:30px;font-weight:900;font-family:'Playfair Display',serif;font-size:17px;white-space:nowrap}
+  .add-btn{transition:all .3s;background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;font-weight:900}
+  .add-btn:hover{background:linear-gradient(135deg,#F2D06B,#D4AF37);transform:translateY(-2px);box-shadow:0 10px 25px rgba(212,175,55,.3)}
+  .add-btn:active{transform:scale(.95)}
+  .tab-btn{transition:all .3s;border:1px solid rgba(212,175,55,.2);background:rgba(20,20,20,.8);color:#9CA3AF}
+  .tab-btn.active{background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;border-color:#D4AF37}
+  .tab-btn:hover{border-color:#D4AF37;color:#D4AF37}
+  .tab-btn.active:hover{color:#0A0A0A}
+  .tab-content{display:none;animation:fadeIn .5s}
+  .tab-content.active{display:grid}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .form-input{background:rgba(20,20,20,.8);border:1px solid rgba(212,175,55,.2);border-radius:12px;padding:14px 18px;color:#F5F5F5;width:100%;transition:all .3s}
+  .form-input:focus{outline:none;border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.1)}
+  .form-input::placeholder{color:rgba(245,245,245,.4)}
+  .form-label{display:block;color:#D4AF37;font-weight:700;margin-bottom:8px;font-size:14px}
+  .cart-badge{position:absolute;top:-6px;right:-6px;background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;font-size:11px;font-weight:900;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  #cartOverlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1500;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(5px)}
+  #cartOverlay.open{opacity:1;pointer-events:auto}
+  #cartDrawer{position:fixed;top:0;left:0;height:100%;width:min(440px,92vw);background:linear-gradient(180deg,#141414,#0A0A0A);z-index:1600;transform:translateX(-100%);transition:transform .4s;display:flex;flex-direction:column;border-right:2px solid rgba(212,175,55,.3)}
+  #cartDrawer.open{transform:translateX(0)}
+  .cart-item{animation:slideIn .4s}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+  .qty-btn{width:32px;height:32px;border-radius:8px;background:rgba(212,175,55,.15);color:#D4AF37;font-weight:bold;display:flex;align-items:center;justify-content:center;transition:all .2s;border:1px solid rgba(212,175,55,.3)}
+  .qty-btn:hover{background:#D4AF37;color:#0A0A0A}
+  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;padding:14px 28px;border-radius:50px;font-weight:900;z-index:1700;opacity:0;transition:all .3s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .float-btn{position:fixed;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:900;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .3s}
+  .float-btn:hover{transform:scale(1.15)}
+  .wa-float{bottom:24px;left:24px;background:#25D366;color:#fff;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  #backTop{bottom:24px;left:96px;background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;opacity:0;pointer-events:none}
+  #backTop.show{opacity:1;pointer-events:auto}
+  #progressBar{position:fixed;top:0;right:0;height:3px;background:linear-gradient(to left,#D4AF37,#F2D06B);z-index:9998;width:0;transition:width .1s}
+  .best-seller-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#D4AF37,#A88A1F);color:#0A0A0A;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;z-index:10}
+  .dish-name-overlay{position:absolute;bottom:12px;right:16px;z-index:10;font-size:11px;color:#E8C86A;font-weight:700;letter-spacing:1px}
+  .gallery-tile{aspect-ratio:1;border-radius:20px;overflow:hidden;transition:all .5s;cursor:pointer;position:relative}
+  .gallery-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery-tile:hover img{transform:scale(1.12)}
+  .gallery-tile .g-label{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);color:white;font-weight:700;font-size:13px;padding:24px 12px 10px;text-align:center;z-index:5}
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:92%;max-height:85vh;border-radius:18px;border:2px solid rgba(212,175,55,.4)}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<!-- Top Bar -->
+<div class="bg-gradient-to-r from-dark-900 via-dark-800 to-dark-900 border-b border-gold-400/20 py-2 px-4 relative z-40">
+  <div class="max-w-7xl mx-auto flex justify-between items-center text-xs md:text-sm">
+    <div class="flex items-center gap-4 text-gold-400">
+      <span><i class="fas fa-clock ml-1"></i> مفتوح 24 ساعة</span>
+      <span class="hidden md:inline"><i class="fas fa-map-marker-alt ml-1"></i> 9 شارع أبو الهول، الهرم</span>
+    </div>
+    <a href="tel:+201234567890" class="text-gold-400 hover:text-gold-300"><i class="fas fa-phone ml-1"></i><span dir="ltr">0123 456 7890</span></a>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-md border-b border-gold-400/20">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-20">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-400/30"><i class="fas fa-fire text-dark-900 text-xl"></i></div>
+        <div>
+          <span class="font-playfair text-2xl font-bold gold-text block leading-none">KABABGY</span>
+          <span class="text-[10px] text-gold-400/70 tracking-widest">الأهرام • AL AHRAM</span>
+        </div>
+      </div>
+      <div class="hidden md:flex gap-7 text-sm font-bold text-gray-300">
+        <a href="#home" class="hover:text-gold-400">الرئيسية</a>
+        <a href="#bestsellers" class="hover:text-gold-400">الأكثر طلباً</a>
+        <a href="#menu" class="hover:text-gold-400">المنيو</a>
+        <a href="#gallery" class="hover:text-gold-400">من مطبخنا</a>
+        <a href="#order" class="hover:text-gold-400">اطلب الآن</a>
+        <a href="#contact" class="hover:text-gold-400">تواصل</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative w-12 h-12 rounded-full bg-dark-800 border border-gold-400/30 hover:border-gold-400 text-gold-400 flex items-center justify-center text-xl transition-all">
+          <i class="fas fa-shopping-basket"></i>
+          <span id="cartBadge" class="cart-badge hidden">0</span>
+        </button>
+        <a href="#order" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 px-5 py-2.5 rounded-full text-sm font-black hover:shadow-lg hover:shadow-gold-400/30 transition-all"><i class="fas fa-utensils"></i> اطلب الآن</a>
+        <button id="mobile-menu-btn" class="md:hidden text-gold-400 text-2xl"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-gold-400/20">
+    <div class="px-4 py-4 space-y-2 text-center font-bold">
+      <a href="#home" class="block py-2 text-gray-300">الرئيسية</a>
+      <a href="#bestsellers" class="block py-2 text-gray-300">الأكثر طلباً</a>
+      <a href="#menu" class="block py-2 text-gray-300">المنيو</a>
+      <a href="#gallery" class="block py-2 text-gray-300">من مطبخنا</a>
+      <a href="#order" class="block py-2 text-gray-300">اطلب الآن</a>
+      <a href="#contact" class="block py-2 text-gray-300">تواصل</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero-bg min-h-[90vh] flex items-center justify-center relative">
+  <div class="text-center px-4 max-w-5xl mx-auto py-20">
+    <div class="divider-orn mb-8"><i class="fas fa-crown text-gold-400 text-xl"></i></div>
+    <p class="text-gold-400 text-lg md:text-xl font-bold mb-4 tracking-widest">أفخم مشويات في قلب الهرم</p>
+    <h1 class="font-playfair text-6xl md:text-8xl font-black text-white mb-6 leading-tight">كبابجي <span class="gold-text">الأهرام</span></h1>
+    <p class="text-gray-300 text-lg md:text-2xl mb-4 font-semibold max-w-3xl mx-auto">مشويات فاخرة على الفحم الطبيعي — كباب، كفتة، ريش ضاني، طرب، وشيش طاووق</p>
+    <p class="text-gold-400/80 text-base mb-10">في شارع أبو الهول السياحي — على بُعد خطوات من الأهرامات 🐫</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#order" class="bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 px-10 py-4 rounded-full font-black text-lg hover:shadow-2xl hover:shadow-gold-400/40 transition-all transform hover:scale-105 flex items-center justify-center gap-2"><i class="fas fa-utensils"></i> اطلب الآن</a>
+      <a href="#menu" class="border-2 border-gold-400 text-gold-400 px-10 py-4 rounded-full font-black text-lg hover:bg-gold-400 hover:text-dark-900 transition-all flex items-center justify-center gap-2"><i class="fas fa-fire"></i> شوف المنيو</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-14 bg-dark-800 border-b border-gold-400/10">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="fade-in"><p class="font-playfair text-5xl font-black gold-text">30+</p><p class="text-gray-400 mt-2 font-bold">سنة خبرة</p></div>
+    <div class="fade-in"><p class="font-playfair text-5xl font-black gold-text">80+</p><p class="text-gray-400 mt-2 font-bold">طبق في المنيو</p></div>
+    <div class="fade-in"><p class="font-playfair text-5xl font-black gold-text">24/7</p><p class="text-gray-400 mt-2 font-bold">مفتوح دائماً</p></div>
+    <div class="fade-in"><p class="font-playfair text-5xl font-black gold-text">1000+</p><p class="text-gray-400 mt-2 font-bold">تقييم إيجابي</p></div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section id="bestsellers" class="py-24 bg-dark-900">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-star text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">الأكثر طلباً</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">أطباق <span class="gold-text">عملائنا المفضلة</span></h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f4821.png" alt="كيلو كباب مشكل" loading="lazy">
+          <span class="best-seller-badge">⭐ #1 الأكثر طلباً</span>
+          <span class="dish-name-overlay">كباب مشكل على الفحم</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">كيلو كباب مشكل</h4><span class="price-tag">260ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">أسياخ كباب وكفتة مشوية على الفحم مع طحينة وسلطة محمرة</p>
+          <button onclick="addToCart('كيلو كباب مشكل',260)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/8efa7d05f-7ead-4a42-a2fd-c1cb0888841f3899.png" alt="كيلو ريش ضاني" loading="lazy">
+          <span class="best-seller-badge">👑 فاخر</span>
+          <span class="dish-name-overlay">ريش ضاني مشوية</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">كيلو ريش ضاني</h4><span class="price-tag">340ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">ريش ضاني طرية متبلة بالبهارات، مشوية على الفحم — أفخم قطع اللحم</p>
+          <button onclick="addToCart('كيلو ريش ضاني',340)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/2efa7d05f-7ead-4a42-a2fd-c1cb0888841f4434.png" alt="كيلو كفتة" loading="lazy">
+          <span class="best-seller-badge">🔥 على الفحم</span>
+          <span class="dish-name-overlay">كفتة حاتي على الفحم</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">كيلو كفتة</h4><span class="price-tag">230ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">كفتة ضاني طازجة متبلة بخلطتنا السرية، مشوية على الفحم والدخان طالع منها</p>
+          <button onclick="addToCart('كيلو كفتة',230)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7727.png" alt="شيش طاووق" loading="lazy">
+          <span class="best-seller-badge">⭐ #2 طلباً</span>
+          <span class="dish-name-overlay">شيش طاووق مع ثومية</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">كيلو شيش طاووق</h4><span class="price-tag">160ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">قطع دجاج متبلة بالزبادي والليمون، مشوية على الفحم ومقدمة مع ثومية وبصل وطماطم</p>
+          <button onclick="addToCart('كيلو شيش طاووق',160)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/1efa7d05f-7ead-4a42-a2fd-c1cb0888841f7724.png" alt="فرخة مشوية" loading="lazy">
+          <span class="best-seller-badge">🍗 ذهبية</span>
+          <span class="dish-name-overlay">فرخة مشوية في الفرن</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">فرخة مشوية كاملة</h4><span class="price-tag">295ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">فرخة بلدي متتبلة بتتبيلة الأهرام، مشوية في الفرن لحد ما تبقى ذهبية ومقرمشة</p>
+          <button onclick="addToCart('فرخة مشوية كاملة',295)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+      <div class="dish-card fade-in">
+        <div class="dish-img-wrap">
+          <img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/6efa7d05f-7ead-4a42-a2fd-c1cb0888841f9384.png" alt="وجبة عائلية" loading="lazy">
+          <span class="best-seller-badge">👨‍👩‍👧‍👦 تكفي 8</span>
+          <span class="dish-name-overlay">صينية المشويات العائلية</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-3"><h4 class="font-playfair text-2xl font-bold text-white">وجبة العائلة الكبيرة</h4><span class="price-tag">810ج</span></div>
+          <p class="text-gray-400 text-sm mb-5 flex-1">فرخة + كيلو كفتة + ريش + كباب + أرز + خضار + عيش + سلطات + بيبسي</p>
+          <button onclick="addToCart('وجبة العائلة الكبيرة',810)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full Menu with Tabs -->
+<section id="menu" class="py-24 bg-dark-800">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-utensils text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">المنيو الكامل</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">اختر <span class="gold-text">قسمك المفضل</span></h3>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in">
+      <button class="tab-btn active px-6 py-3 rounded-full font-bold" data-tab="grills">🔥 المشويات</button>
+      <button class="tab-btn px-6 py-3 rounded-full font-bold" data-tab="meals">🍽️ الوجبات</button>
+      <button class="tab-btn px-6 py-3 rounded-full font-bold" data-tab="sandwiches">🥙 الساندويتشات</button>
+      <button class="tab-btn px-6 py-3 rounded-full font-bold" data-tab="sides">🥗 الإضافات</button>
+    </div>
+
+    <!-- GRILLS -->
+    <div id="tab-grills" class="tab-content active grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f4821.png" alt="كيلو كباب مشكل" loading="lazy"><span class="dish-name-overlay">أسياخ كباب وكفتة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">كيلو كباب مشكل</h4><span class="price-tag">260ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">كباب وكفتة وطرب على الفحم مع سلطات</p>
+          <button onclick="addToCart('كيلو كباب مشكل',260)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f4423.png" alt="كيلو كفتة" loading="lazy"><span class="dish-name-overlay">كفتة حاتي</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">كيلو كفتة ضاني</h4><span class="price-tag">230ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">كفتة ضاني طازجة مشوية على الفحم</p>
+          <button onclick="addToCart('كيلو كفتة ضاني',230)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/8efa7d05f-7ead-4a42-a2fd-c1cb0888841f3899.png" alt="كيلو ريش ضاني" loading="lazy"><span class="dish-name-overlay">ريش ضاني مشوية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">كيلو ريش ضاني</h4><span class="price-tag">340ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">ريش ضاني طرية على الفحم — أفخم القطع</p>
+          <button onclick="addToCart('كيلو ريش ضاني',340)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/6efa7d05f-7ead-4a42-a2fd-c1cb0888841f6307.png" alt="طرب ضاني" loading="lazy"><span class="dish-name-overlay">طرب ضاني متبل</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">كيلو طرب ضاني</h4><span class="price-tag">240ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">كفتة ملفوفة بمنديل الضاني — نكهة خاصة</p>
+          <button onclick="addToCart('كيلو طرب ضاني',240)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7727.png" alt="شيش طاووق" loading="lazy"><span class="dish-name-overlay">شيش طاووق مع ثومية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">كيلو شيش طاووق</h4><span class="price-tag">160ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">دجاج متبل بالزبادي والليمون على الفحم</p>
+          <button onclick="addToCart('كيلو شيش طاووق',160)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f2613.png" alt="كباب حلة" loading="lazy"><span class="dish-name-overlay">قطع كباب حلة مشوية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">طبق كباب حلة</h4><span class="price-tag">185ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">قطع لحم بتلو متبلة ومشوية مع بقدونس</p>
+          <button onclick="addToCart('طبق كباب حلة',185)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEALS -->
+    <div id="tab-meals" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f4827.png" alt="نصف فرخة مشوية" loading="lazy"><span class="dish-name-overlay">نص فرخة مع طحينة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">وجبة ربع فرخة ورك</h4><span class="price-tag">105ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">أرز + سلطة + طحينة + عيش</p>
+          <button onclick="addToCart('وجبة ربع فرخة ورك',105)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7159.png" alt="وجبة أرز بمكسرات" loading="lazy"><span class="dish-name-overlay">أرز بالمكسرات واللحمة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">وجبة الأهرام المشكل</h4><span class="price-tag">260ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">1/8 طرب + 1/8 كفتة + 1/8 كباب + أرز + سلطات</p>
+          <button onclick="addToCart('وجبة الأهرام المشكل',260)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f7700.png" alt="فرخة مشوية بالخضار" loading="lazy"><span class="dish-name-overlay">فرخة مع خضار مشكل</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">نصف فرخة + نصف كفتة</h4><span class="price-tag">308ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">2 أرز + عيش + سلطات — تكفي 3-4 أفراد</p>
+          <button onclick="addToCart('نصف فرخة + نصف كفتة',308)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/2efa7d05f-7ead-4a42-a2fd-c1cb0888841f4588.png" alt="فرخة على الأرز" loading="lazy"><span class="dish-name-overlay">فرخة على أرز بالشعيرية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">فرخة + نصف كفتة</h4><span class="price-tag">500ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">2 أرز + عيش + 3 سلطة + 4 طحينة</p>
+          <button onclick="addToCart('فرخة + نصف كفتة',500)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/6efa7d05f-7ead-4a42-a2fd-c1cb0888841f9384.png" alt="صينية مشويات عائلية" loading="lazy"><span class="dish-name-overlay">صينية مشويات فاخرة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">وجبة العائلة الكبيرة</h4><span class="price-tag">810ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">فرخة + كيلو كفتة + أرز + خضار + سلطات + بيبسي</p>
+          <button onclick="addToCart('وجبة العائلة الكبيرة',810)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/1efa7d05f-7ead-4a42-a2fd-c1cb0888841f7724.png" alt="حمام محشي" loading="lazy"><span class="dish-name-overlay">حمام محشي أرز</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">فرد حمام محشي</h4><span class="price-tag">165ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">حمام بلدي محشي أرز ومشوي على الفحم</p>
+          <button onclick="addToCart('فرد حمام محشي',165)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANDWICHES -->
+    <div id="tab-sandwiches" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f1170.png" alt="ساندوتش كباب" loading="lazy"><span class="dish-name-overlay">كباب مع عيش وسلطة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش كباب</h4><span class="price-tag">100ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">عيش بلدي + قطع كباب مشوي على الفحم</p>
+          <button onclick="addToCart('ساندوتش كباب',100)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/1efa7d05f-7ead-4a42-a2fd-c1cb0888841f7612.png" alt="ساندوتش كفتة" loading="lazy"><span class="dish-name-overlay">أسياخ كفتة طازجة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش كفتة ضاني</h4><span class="price-tag">60ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">عيش بلدي + كفتة ضاني مشوية</p>
+          <button onclick="addToCart('ساندوتش كفتة ضاني',60)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f8792.png" alt="ساندوتش شيش طاووق" loading="lazy"><span class="dish-name-overlay">شيش طاووق مع عيش</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش شيش طاووق</h4><span class="price-tag">60ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">عيش بلدي + شيش طاووق مشوي + ثومية</p>
+          <button onclick="addToCart('ساندوتش شيش طاووق',60)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f1375.png" alt="حواوشي بلدي" loading="lazy"><span class="dish-name-overlay">حواوشي بلدي بالحشوة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش حواوشي بلدي</h4><span class="price-tag">55ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">عيش بلدي محشو لحمة مفرومة متبلة ومخبوز</p>
+          <button onclick="addToCart('ساندوتش حواوشي بلدي',55)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/efa7d05f-7ead-4a42-a2fd-c1cb0888841f3889.png" alt="حواوشي شامي" loading="lazy"><span class="dish-name-overlay">حواوشي مصري مع عيش</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش حواوشي شامي</h4><span class="price-tag">45ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">حواوشي بالتتبيلة الشامية مع مخللات</p>
+          <button onclick="addToCart('ساندوتش حواوشي شامي',45)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f4423.png" alt="ساندوتش كفتة كندوز" loading="lazy"><span class="dish-name-overlay">كفتة كندوز مشوية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">ساندوتش كفتة كندوز</h4><span class="price-tag">50ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">كفتة كندوز مع طحينة وسلطة</p>
+          <button onclick="addToCart('ساندوتش كفتة كندوز',50)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDES -->
+    <div id="tab-sides" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/1efa7d05f-7ead-4a42-a2fd-c1cb0888841f9486.png" alt="سلطة مشكلة" loading="lazy"><span class="dish-name-overlay">سلطة مشكلة طازجة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">سلطة خضراء</h4><span class="price-tag">15ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">خضروات طازجة مع تتبيلة الليمون</p>
+          <button onclick="addToCart('سلطة خضراء',15)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7159.png" alt="أرز بالمكسرات" loading="lazy"><span class="dish-name-overlay">أرز باللحمة والمكسرات</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">أرز بسمتي بالمكسرات</h4><span class="price-tag">35ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">أرز بسمتي فاخر مع مكسرات مشكلة</p>
+          <button onclick="addToCart('أرز بسمتي بالمكسرات',35)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/7efa7d05f-7ead-4a42-a2fd-c1cb0888841f9605.png" alt="محشي ورق عنب" loading="lazy"><span class="dish-name-overlay">ورق عنب بالليمون</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">محشي ورق عنب</h4><span class="price-tag">20ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">ورق عنب محشي أرز متبل بالليمون</p>
+          <button onclick="addToCart('محشي ورق عنب',20)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f8612.png" alt="بطاطس محمرة" loading="lazy"><span class="dish-name-overlay">بطاطس محمرة مع كفتة</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">بطاطس محمرة</h4><span class="price-tag">15ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">بطاطس مقرمشة ذهبية</p>
+          <button onclick="addToCart('بطاطس محمرة',15)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/5efa7d05f-7ead-4a42-a2fd-c1cb0888841f4827.png" alt="طحينة" loading="lazy"><span class="dish-name-overlay">طحينة بلدي أصلية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">طحينة</h4><span class="price-tag">15ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">طحينة بلدي أصلية بالليمون</p>
+          <button onclick="addToCart('طحينة',15)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+      <div class="dish-card">
+        <div class="dish-img-wrap"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7727.png" alt="باذنجان مخلل" loading="lazy"><span class="dish-name-overlay">مقبلات مع الثومية</span></div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex justify-between items-start mb-2"><h4 class="font-playfair text-xl font-bold text-white">بابا غنوج</h4><span class="price-tag">22ج</span></div>
+          <p class="text-gray-400 text-sm mb-4 flex-1">باذنجان مشوي مع طحينة وزيت زيتون</p>
+          <button onclick="addToCart('بابا غنوج',22)" class="add-btn w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-plus"></i> أضف</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 fade-in">
+      <p class="text-gray-400 mb-4">المنيو الكامل فيه 80+ طبق — اسألنا عن أي طبق تاني</p>
+      <a href="https://wa.me/201234567890?text=عايز أشوف المنيو الكامل 🔥" target="_blank" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 px-8 py-3 rounded-full font-black hover:shadow-2xl hover:shadow-gold-400/40 transition-all"><i class="fab fa-whatsapp text-xl"></i> اسأل عن المنيو الكامل</a>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="py-24 bg-dark-900">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-camera text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">من مطبخنا</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">أطباق <span class="gold-text">تُشهي النظر</span></h3>
+      <p class="text-gray-400 mt-4">اضغط على أي صورة لمشاهدتها بالحجم الكامل</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/2efa7d05f-7ead-4a42-a2fd-c1cb0888841f4434.png" alt="كفتة على الفحم" class="gallery-img" loading="lazy"><span class="g-label">كفتة على الفحم 🔥</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/6efa7d05f-7ead-4a42-a2fd-c1cb0888841f9384.png" alt="صينية مشويات" class="gallery-img" loading="lazy"><span class="g-label">صينية المشويات</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/8efa7d05f-7ead-4a42-a2fd-c1cb0888841f3899.png" alt="ريش ضاني" class="gallery-img" loading="lazy"><span class="g-label">ريش ضاني</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f7727.png" alt="شيش طاووق" class="gallery-img" loading="lazy"><span class="g-label">شيش طاووق</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/0efa7d05f-7ead-4a42-a2fd-c1cb0888841f1375.png" alt="حواوشي" class="gallery-img" loading="lazy"><span class="g-label">حواوشي بلدي</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/1efa7d05f-7ead-4a42-a2fd-c1cb0888841f7724.png" alt="حمام محشي" class="gallery-img" loading="lazy"><span class="g-label">حمام محشي</span></div>
+      <div class="gallery-tile fade-in"><img src="https://image.qwenlm.ai/public_source/e5e04f58-cec5-455f-88d6-6eac0ac98c2d/4efa7d05f-7ead-4a42-a2fd-c1cb0888841f4821.png" alt="كباب مشكل" class="gallery-img" loading="lazy"><span class="g-label">كباب مشكل</span></div>
+      <a href="https://www.facebook.com/kababgyalahram/" target="_blank" class="gallery-tile fade-in border-2 border-dashed border-gold-400/40 flex flex-col items-center justify-center gap-3 bg-dark-800 hover:bg-gold-400/10 transition-all"><i class="fab fa-facebook text-5xl text-gold-400"></i><span class="g-label text-gold-400" style="background:none;position:static">صورنا على فيسبوك</span></a>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox"><button class="absolute top-5 right-5 text-white text-5xl hover:text-gold-400" onclick="closeLightbox()">&times;</button><img id="lightbox-img" src="" alt=""></div>
+
+<!-- Order Form -->
+<section id="order" class="py-24 bg-dark-900">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-12 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-clipboard-list text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">نموذج الطلب / الحجز</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">اطلب أو احجز <span class="gold-text">طاولتك</span></h3>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto">املأ البيانات وهنواصل معاك على واتساب لتأكيد الطلب خلال دقائق</p>
+    </div>
+    <form id="orderForm" class="fade-in bg-gradient-to-br from-dark-800 to-dark-700 p-8 md:p-10 rounded-3xl border border-gold-400/20 shadow-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div><label class="form-label"><i class="fas fa-user ml-1"></i> الاسم بالكامل *</label><input type="text" id="f-name" required class="form-input" placeholder="مثال: أحمد محمد"></div>
+        <div><label class="form-label"><i class="fas fa-phone ml-1"></i> رقم الموبايل (واتساب) *</label><input type="tel" id="f-phone" required class="form-input" placeholder="01xxxxxxxxx" dir="ltr"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div><label class="form-label"><i class="fas fa-map-marker-alt ml-1"></i> العنوان *</label><input type="text" id="f-address" required class="form-input" placeholder="المنطقة - الشارع - رقم العمارة"></div>
+        <div><label class="form-label"><i class="fas fa-truck ml-1"></i> نوع الطلب *</label>
+          <select id="f-type" class="form-input">
+            <option value="توصيل للمنزل">🚗 توصيل للمنزل</option>
+            <option value="استلام من المطعم">🏪 استلام من المطعم</option>
+            <option value="حجز طاولة">🪑 حجز طاولة في المطعم</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div><label class="form-label"><i class="fas fa-calendar ml-1"></i> التاريخ *</label><input type="date" id="f-date" required class="form-input"></div>
+        <div><label class="form-label"><i class="fas fa-clock ml-1"></i> الوقت *</label><input type="time" id="f-time" required class="form-input"></div>
+        <div><label class="form-label"><i class="fas fa-users ml-1"></i> عدد الأفراد</label>
+          <select id="f-people" class="form-input">
+            <option value="1-2">1-2 فرد</option><option value="3-4">3-4 أفراد</option>
+            <option value="5-6">5-6 أفراد</option><option value="7-10">7-10 أفراد</option><option value="10+">أكتر من 10</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-6"><label class="form-label"><i class="fas fa-shopping-basket ml-1"></i> الطلبات (من السلة أو اكتب هنا)</label>
+        <textarea id="f-items" rows="3" class="form-input" placeholder="مثال: كيلو كباب مشكل + 2 أرز + سلطة خضراء"></textarea>
+        <p class="text-gray-500 text-xs mt-2"><i class="fas fa-info-circle"></i> لو عندك طلبات في السلة، هتتضاف تلقائياً للرسالة</p>
+      </div>
+      <div class="mb-8"><label class="form-label"><i class="fas fa-comment ml-1"></i> ملاحظات إضافية</label>
+        <textarea id="f-notes" rows="2" class="form-input" placeholder="مثال: بدون بصل، حار، حساسية..."></textarea>
+      </div>
+      <div class="bg-dark-900/50 rounded-2xl p-5 mb-6 border border-gold-400/10">
+        <div class="flex justify-between items-center mb-2"><span class="text-gray-400">المجموع من السلة:</span><span class="font-playfair text-2xl font-black gold-text"><span id="form-total">0</span> ج</span></div>
+        <p class="text-gray-500 text-xs">* السعر النهائي هيتأكد معاك على واتساب بعد إضافة مصاريف التوصيل</p>
+      </div>
+      <button type="submit" class="w-full bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 py-4 rounded-xl font-black text-lg hover:shadow-2xl hover:shadow-gold-400/40 transition-all flex items-center justify-center gap-2"><i class="fab fa-whatsapp text-2xl"></i> إرسال الطلب عبر واتساب</button>
+      <p class="text-gray-500 text-xs text-center mt-4">🕐 هنرد عليك خلال دقائق • 📍 شارع أبو الهول، الهرم</p>
+    </form>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="py-24 bg-dark-800 border-y border-gold-400/10">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-star text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">آراء عملائنا</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">ثقة <span class="gold-text">+1000 عميل</span></h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-dark-900 p-8 rounded-3xl border border-gold-400/10 fade-in"><div class="flex gap-1 text-gold-400 mb-4 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-300 mb-6 italic text-lg">"أفضل مشويات في منطقة الأهرامات! اللحم طري ومتبل بشكل ممتاز، والخدمة راقية جداً."</p><div class="flex items-center gap-3"><div class="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center text-dark-900 font-black text-lg">م</div><div><p class="text-white font-bold">محمد أحمد</p><p class="text-gray-500 text-sm">زائر من السعودية</p></div></div></div>
+      <div class="bg-dark-900 p-8 rounded-3xl border border-gold-400/10 fade-in"><div class="flex gap-1 text-gold-400 mb-4 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-300 mb-6 italic text-lg">"وجبة العائلة الكبيرة كانت ممتازة! كمية كبيرة وسعر مناسب. الفرخة مشوية تمام والكفتة طرية."</p><div class="flex items-center gap-3"><div class="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center text-dark-900 font-black text-lg">س</div><div><p class="text-white font-bold">سارة محمود</p><p class="text-gray-500 text-sm">عميلة دائمة</p></div></div></div>
+      <div class="bg-dark-900 p-8 rounded-3xl border border-gold-400/10 fade-in"><div class="flex gap-1 text-gold-400 mb-4 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-300 mb-6 italic text-lg">"الموقع ممتاز قريب من الأهرامات، والأكل لذيذ جداً. الأسعار معقولة جداً للجودة دي."</p><div class="flex items-center gap-3"><div class="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center text-dark-900 font-black text-lg">أ</div><div><p class="text-white font-bold">أحمد حسن</p><p class="text-gray-500 text-sm">دليل سياحي</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24 bg-dark-900">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 fade-in">
+      <div class="divider-orn mb-6"><i class="fas fa-phone text-gold-400"></i></div>
+      <h2 class="text-gold-400 font-bold text-lg mb-2 tracking-widest">تواصل معنا</h2>
+      <h3 class="font-playfair text-5xl md:text-6xl font-black text-white">زورنا أو <span class="gold-text">اطلب الآن</span></h3>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="fade-in space-y-5">
+        <div class="flex items-start gap-5 bg-dark-800 p-6 rounded-2xl border border-gold-400/10"><div class="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-dark-900 text-xl"></i></div><div><h4 class="text-white font-bold text-lg mb-1">العنوان</h4><p class="text-gray-400">9 شارع أبو الهول السياحي، نزلة السمان، الهرم، الجيزة</p></div></div>
+        <div class="flex items-start gap-5 bg-dark-800 p-6 rounded-2xl border border-gold-400/10"><div class="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-dark-900 text-xl"></i></div><div><h4 class="text-white font-bold text-lg mb-1">ساعات العمل</h4><p class="text-gray-400">مفتوح 24 ساعة — 7 أيام في الأسبوع</p></div></div>
+        <div class="flex items-start gap-5 bg-dark-800 p-6 rounded-2xl border border-gold-400/10"><div class="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-dark-900 text-xl"></i></div><div><h4 class="text-white font-bold text-lg mb-1">الهاتف</h4><a href="tel:+201234567890" class="text-gold-400 hover:text-gold-300 text-lg" dir="ltr">0123 456 7890</a></div></div>
+        <div class="flex items-start gap-5 bg-dark-800 p-6 rounded-2xl border border-gold-400/10"><div class="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center flex-shrink-0"><i class="fab fa-facebook text-dark-900 text-xl"></i></div><div><h4 class="text-white font-bold text-lg mb-1">فيسبوك</h4><a href="https://www.facebook.com/kababgyalahram/" target="_blank" class="text-gold-400 hover:text-gold-300">kababgyalahram</a></div></div>
+        <div class="flex flex-wrap gap-4 mt-6">
+          <a href="https://wa.me/201234567890" target="_blank" class="bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 px-8 py-4 rounded-full font-black hover:shadow-2xl hover:shadow-gold-400/40 transition-all flex items-center gap-2"><i class="fab fa-whatsapp text-xl"></i> واتساب</a>
+          <a href="tel:+201234567890" class="border-2 border-gold-400 text-gold-400 px-8 py-4 rounded-full font-black hover:bg-gold-400 hover:text-dark-900 transition-all flex items-center gap-2"><i class="fas fa-phone"></i> اتصل الآن</a>
+        </div>
+      </div>
+      <div class="fade-in rounded-3xl overflow-hidden border-2 border-gold-400/20 shadow-2xl min-h-[400px]">
+        <iframe src="https://maps.google.com/maps?q=9+Abu+Houl+Touristic+Street+Nazlet+Al+Samman+Haram+Giza&t=m&z=16&output=embed&iwloc=near" width="100%" height="100%" style="border:0;min-height:400px;filter:invert(90%) hue-rotate(180deg)" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark-900 border-t border-gold-400/20 py-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center"><i class="fas fa-fire text-dark-900 text-xl"></i></div><div><span class="font-playfair text-2xl font-bold gold-text block leading-none">KABABGY</span><span class="text-[10px] text-gold-400/70 tracking-widest">AL AHRAM</span></div></div>
+      <p class="text-gray-500 text-sm text-center">© 2026 كبابجي الأهرام — جميع الحقوق محفوظة</p>
+      <div class="flex gap-4">
+        <a href="https://www.facebook.com/kababgyalahram/" target="_blank" class="w-11 h-11 rounded-full bg-dark-800 border border-gold-400/30 flex items-center justify-center text-gold-400 hover:bg-gold-400 hover:text-dark-900 transition-all"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201234567890" target="_blank" class="w-11 h-11 rounded-full bg-dark-800 border border-gold-400/30 flex items-center justify-center text-gold-400 hover:bg-gold-400 hover:text-dark-900 transition-all"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+201234567890" class="w-11 h-11 rounded-full bg-dark-800 border border-gold-400/30 flex items-center justify-center text-gold-400 hover:bg-gold-400 hover:text-dark-900 transition-all"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/201234567890" target="_blank" class="float-btn wa-float"><i class="fab fa-whatsapp"></i></a>
+<button id="backTop" class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Cart -->
+<div id="cartOverlay" onclick="toggleCart()"></div>
+<div id="cartDrawer">
+  <div class="bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 p-6 flex justify-between items-center">
+    <h3 class="font-playfair text-2xl font-black"><i class="fas fa-shopping-basket ml-2"></i> سلة الطلبات</h3>
+    <button onclick="toggleCart()" class="text-3xl hover:scale-110 transition-transform">&times;</button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  <div class="p-5 border-t-2 border-gold-400/20 bg-dark-900">
+    <div class="flex justify-between items-center mb-4 pt-3 border-t border-gold-400/10"><span class="font-bold text-lg text-white">الإجمالي:</span><span class="font-playfair text-3xl font-black gold-text"><span id="cart-total">0</span> ج</span></div>
+    <button onclick="sendCartToWhatsApp()" class="w-full bg-gradient-to-r from-gold-400 to-gold-600 text-dark-900 py-4 rounded-xl font-black text-lg hover:shadow-2xl hover:shadow-gold-400/40 transition-all flex items-center justify-center gap-2 mb-3"><i class="fab fa-whatsapp text-2xl"></i> إرسال السلة على واتساب</button>
+    <button onclick="goToOrderForm()" class="w-full border-2 border-gold-400 text-gold-400 py-3 rounded-xl font-black hover:bg-gold-400 hover:text-dark-900 transition-all flex items-center justify-center gap-2"><i class="fas fa-clipboard-list"></i> أكمل بيانات الطلب</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const menuBtn=document.getElementById('mobile-menu-btn'),mobMenu=document.getElementById('mobile-menu');
+menuBtn.addEventListener('click',()=>mobMenu.classList.toggle('hidden'));
+mobMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>mobMenu.classList.add('hidden')));
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  document.getElementById('backTop').classList.toggle('show',scrollY>500);
+});
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Tabs
+const tabBtns=document.querySelectorAll('.tab-btn');
+tabBtns.forEach(btn=>{btn.addEventListener('click',()=>{
+  tabBtns.forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+})});
+
+// Lightbox
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightbox-img');
+document.querySelectorAll('.gallery-img').forEach(g=>g.addEventListener('click',()=>{lbImg.src=g.src;lb.classList.add('open')}));
+function closeLightbox(){lb.classList.remove('open')}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+// Cart
+let cart=[];
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function addToCart(name,price){
+  const ex=cart.find(i=>i.name===name);
+  if(ex)ex.qty++;else cart.push({name,price,qty:1,note:''});
+  renderCart();showToast('✅ تم إضافة: '+name);
+}
+function changeQty(idx,delta){cart[idx].qty+=delta;if(cart[idx].qty<=0)cart.splice(idx,1);renderCart()}
+function removeItem(idx){cart.splice(idx,1);renderCart()}
+function updateNote(idx,note){cart[idx].note=note}
+function renderCart(){
+  const box=document.getElementById('cart-items'),badge=document.getElementById('cartBadge');
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  badge.textContent=count;badge.classList.toggle('hidden',count===0);
+  if(cart.length===0){box.innerHTML='<div class="text-center py-16 text-gray-500"><i class="fas fa-shopping-basket text-6xl mb-4 opacity-30 text-gold-400"></i><p class="font-bold text-xl">السلة فاضية</p><p class="text-sm text-gray-600 mt-2">أضف أطباقك من المنيو</p></div>';document.getElementById('cart-total').textContent='0';document.getElementById('form-total').textContent='0';return}
+  box.innerHTML=cart.map((i,idx)=>`
+    <div class="cart-item bg-dark-800 rounded-2xl p-4 border border-gold-400/10">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="flex-1"><p class="font-bold text-white text-sm">${i.name}</p><p class="text-gold-400 font-bold text-sm">${i.price}ج × ${i.qty}</p></div>
+        <div class="flex items-center gap-2">
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+          <span class="font-bold w-6 text-center text-white">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+        </div>
+        <button onclick="removeItem(${idx})" class="text-gray-500 hover:text-red-500 text-lg px-1"><i class="fas fa-trash"></i></button>
+      </div>
+      <input type="text" placeholder="ملاحظات (بدون بصل، حار...)" value="${i.note}" oninput="updateNote(${idx},this.value)" class="form-input" style="padding:8px 12px;font-size:12px">
+    </div>`).join('');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-total').textContent=total;
+  document.getElementById('form-total').textContent=total;
+}
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open')}
+function goToOrderForm(){toggleCart();document.getElementById('order').scrollIntoView({behavior:'smooth'})}
+function sendCartToWhatsApp(){
+  if(cart.length===0){showToast('السلة فاضية!');return}
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  let msg='طلب جديد من موقع كبابجي الأهرام 🔥\n\n';
+  cart.forEach(i=>{msg+=`• ${i.name} × ${i.qty} = ${i.price*i.qty}ج`;if(i.note)msg+=` (${i.note})`;msg+='\n'});
+  msg+=`\n*الإجمالي: ${total} ج*\n\nالعنوان: ______\nالاسم: ______\nرقم الموبايل: ______`;
+  window.open(`https://wa.me/201234567890?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// Order Form
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('f-name').value,phone=document.getElementById('f-phone').value,address=document.getElementById('f-address').value,type=document.getElementById('f-type').value,date=document.getElementById('f-date').value,time=document.getElementById('f-time').value,people=document.getElementById('f-people').value,items=document.getElementById('f-items').value,notes=document.getElementById('f-notes').value;
+  let cartText='';
+  if(cart.length>0){const total=cart.reduce((s,i)=>s+i.price*i.qty,0);cartText='\n🛒 الطلبات من السلة:\n';cart.forEach(i=>{cartText+=`• ${i.name} × ${i.qty} = ${i.price*i.qty}ج\n`});cartText+=`\n💰 المجموع: ${total} ج`}
+  let msg=`طلب/حجز جديد من موقع كبابجي الأهرام 🔥\n\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📍 العنوان: ${address}\n🚗 نوع الطلب: ${type}\n📅 التاريخ: ${date}\n⏰ الوقت: ${time}\n👥 عدد الأفراد: ${people}\n`;
+  if(items)msg+=`\n🍽️ الطلبات:\n${items}\n`;
+  if(cartText)msg+=cartText+'\n';
+  if(notes)msg+=`\n📝 ملاحظات: ${notes}\n`;
+  window.open(`https://wa.me/201234567890?text=${encodeURIComponent(msg)}`,'_blank');
+  showToast('✅ تم إرسال طلبك — هنواصل معاك خلال دقائق');
+});
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('f-date').setAttribute('min',today);
+renderCart();
+</script>
+</body>
+</html>
